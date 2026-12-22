@@ -74,10 +74,19 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 28px 36px;
+    gap: 24px;
+    padding: 24px 36px;
+  }
+
+  .nav-left {
+    display: flex;
+    align-items: center;
+    gap: 32px;
   }
 
   .logo-mark {
+    display: block;
+    flex-shrink: 0;
     width: 40px;
     height: 31px;
     background-color: var(--cream);
@@ -96,6 +105,8 @@
     0%, 100% { transform: scale(1); opacity: 0.92; }
     50% { transform: scale(1.08); opacity: 1; }
   }
+
+  .sub-link, .nav-cta { text-decoration: none; }
 
   .nav-cta {
     font-size: 13px;
@@ -129,8 +140,8 @@
 
   .sub-links {
     display: flex;
-    gap: 18px;
-    margin-top: 34px;
+    align-items: center;
+    gap: 10px;
   }
 
   .sub-link {
@@ -138,12 +149,12 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    font-family: 'Fraunces', serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 500;
-    font-size: clamp(14px, 1.6vw, 17px);
+    font-size: 13px;
     color: var(--cream);
-    letter-spacing: 0.02em;
-    padding: 12px 28px;
+    letter-spacing: 0.01em;
+    padding: 8px 18px;
     border-radius: 999px;
     background: rgba(43,41,38,0.55);
     box-shadow:
@@ -161,6 +172,13 @@
     z-index: 2;
   }
 
+  @media (max-width: 640px) {
+    nav { padding: 18px 16px; gap: 12px; }
+    .nav-left { gap: 14px; }
+    .sub-links { gap: 6px; }
+    .sub-link, .nav-cta { font-size: 12px; padding: 7px 12px; }
+  }
+
 
 </style>
 </head>
@@ -172,17 +190,19 @@
 
   <div class="content">
     <nav>
-      <div class="logo-mark"></div>
+      <div class="nav-left">
+        <a href="index.html" class="logo-mark" aria-label="Cultr home"></a>
+        <div class="sub-links">
+          <a href="wardrobe.html" class="sub-link" id="wardrobeLink"><span class="sub-link__label">Wardrobe</span></a>
+          <a href="clothes.html" class="sub-link" id="clothesLink"><span class="sub-link__label">Clothes</span></a>
+          <a href="journal.html" class="sub-link" id="journalLink"><span class="sub-link__label">Journal</span></a>
+        </div>
+      </div>
       <a href="#" class="nav-cta" id="navLoginBtn">Log in</a>
     </nav>
 
     <div class="options">
       <h1 class="brand-word">Cultr</h1>
-      <div class="sub-links">
-        <a href="wardrobe.html" class="sub-link" id="wardrobeLink"><span class="sub-link__label">Wardrobe</span></a>
-        <a href="clothes.html" class="sub-link" id="clothesLink"><span class="sub-link__label">Clothes</span></a>
-        <a href="journal.html" class="sub-link" id="journalLink"><span class="sub-link__label">Journal</span></a>
-      </div>
     </div>
   </div>
 </div>
