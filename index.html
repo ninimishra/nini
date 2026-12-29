@@ -6,6 +6,7 @@
 <title>Cultr</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="depth-text.css">
 <style>
   :root {
     --black: #0F0E0C;
@@ -135,7 +136,12 @@
     color: #ffffff;
     letter-spacing: -0.02em;
     text-align: center;
-    pointer-events: none;
+  }
+  /* keep the original Cultr spacing on every DepthText layer */
+  .brand-word.depth-text .depth-text__layer,
+  .brand-word.depth-text .depth-text__face {
+    line-height: 1;
+    letter-spacing: -0.02em;
   }
 
   .sub-links {
@@ -202,7 +208,7 @@
     </nav>
 
     <div class="options">
-      <h1 class="brand-word">Cultr</h1>
+      <h1 class="brand-word" id="brandWord">Cultr</h1>
     </div>
   </div>
 </div>
@@ -210,6 +216,31 @@
 <script type="module">
   import { mountRippleDistortion } from './ripple-distortion.js';
   import { mountSpecularButton } from './specular-button.js';
+  import { mountDepthText } from './depth-text.js';
+
+  // The big Cultr word as extruded 3D type: same Fraunces italic and
+  // white face as before, with a brass extrusion behind it.
+  mountDepthText(document.getElementById('brandWord'), {
+    text: 'Cultr',
+    layers: 34,
+    depth: 2.4,
+    faceColor: '#ffffff',
+    depthColor: '#B08A4E',   // brass, matches --brass
+    gradientDepth: false,
+    hoverPush: 0.5,
+    float: false,
+    tilt: 7.5,
+    pointerTracking: true,
+    smoothing: 0.14,
+    perspective: 900,
+    autoOrbit: true,
+    orbitSpeed: 0.35,
+    fontSize: 'clamp(80px, 16vw, 220px)',
+    fontWeight: 600,
+    shadow: true,
+    outline: false,
+    intro: true
+  });
 
   // Use one of the existing editorial photos already on this page as
   // the ripple's source image, so no extra network request is needed

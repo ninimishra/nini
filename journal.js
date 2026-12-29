@@ -16,7 +16,6 @@ import {
   query,
   where,
   onSnapshot,
-  getDocs,
   deleteDoc,
   doc,
   serverTimestamp
@@ -87,12 +86,9 @@ onAuthStateChanged(auth, function (user) {
 });
 
 // ---- Modal open/close ----
-// The "This week's finds" box is a plain <a href="#thisWeeksFinds">
-// in the HTML itself, so it scrolls down to the product grid further
-// down this same page with zero JS required (it'll still work even if
-// this script, or Firebase, fails to load). The "+ Add a find" button
-// sits inside that link, so it has to stop the click from also
-// triggering the link's navigation/scroll.
+// The "This week's finds" box is a plain <a href="finds.html">. The
+// "+ Add a find" button sits inside that link, so it has to stop the
+// click from also following the link.
 addFindBtn.addEventListener('click', function (event) {
   event.preventDefault();
   event.stopPropagation();
@@ -246,89 +242,4 @@ function listenForFinds(uid) {
   });
 }
 
-// ---- "This week's finds" boxes: 50 fixed slots, edited directly in the
-// Firebase console (products/find-1 .. products/find-50). No admin form,
-// no login required to view — this is the public shop grid the tape box
-// above scrolls down to. An empty slot just renders as a blank box.
-const TOTAL_FIND_SLOTS = 50;
-const thisWeeksFindsGrid = document.getElementById('thisWeeksFinds');
-
-function slotId(n) { return 'find-' + n; }
-
-function renderProductSlot(id, product) {
-  const hasPhoto = product && product.photo;
-
-  const card = document.createElement(hasPhoto ? 'a' : 'div');
-  card.className = 'product-card' + (hasPhoto ? '' : ' is-empty');
-  if (hasPhoto) card.href = 'product.html?id=' + id;
-
-  const photoBox = document.createElement('div');
-  photoBox.className = 'product-photo-box' + (hasPhoto ? '' : ' is-empty');
-  if (hasPhoto) {
-    const img = document.createElement('img');
-    img.src = product.photo;
-    img.alt = product.name || '';
-    photoBox.appendChild(img);
-  }
-  card.appendChild(photoBox);
-
-  if (hasPhoto && (product.brand || product.name)) {
-    const brand = document.createElement('div');
-    brand.className = 'product-card-brand';
-    brand.textContent = product.brand || '';
-    const name = document.createElement('div');
-    name.className = 'product-card-name';
-    name.textContent = product.name || '';
-    card.appendChild(brand);
-    card.appendChild(name);
-  }
-
-  return card;
-}
-
-function renderProductGrid(byId) {
-  thisWeeksFindsGrid.innerHTML = '';
-  for (let n = 1; n <= TOTAL_FIND_SLOTS; n++) {
-    thisWeeksFindsGrid.appendChild(renderProductSlot(slotId(n), byId.get(slotId(n))));
-  }
-}
-
-// ---- Opening the "This week's finds" box: the 50 slots live inside it,
-// hidden until pressed. Nothing is fetched from Firestore until the box
-// is actually opened — a one-time getDocs() read rather than a live
-// onSnapshot listener, since this is a public read-only gallery that
-// doesn't need real-time updates. Once loaded, reopening the box just
-// reveals the cached grid instead of re-fetching.
-const findsBox = document.getElementById('findsBox');
-let findsLoaded = false;
-let findsLoading = false;
-
-async function loadFindsGrid() {
-  if (findsLoaded || findsLoading) return;
-  findsLoading = true;
-  try {
-    const snapshot = await getDocs(collection(db, 'products'));
-    const byId = new Map();
-    snapshot.forEach(function (docSnap) { byId.set(docSnap.id, docSnap.data()); });
-    renderProductGrid(byId);
-    findsLoaded = true;
-  } catch (error) {
-    thisWeeksFindsGrid.innerHTML = '';
-    const err = document.createElement('p');
-    err.className = 'empty-state';
-    err.textContent = "Couldn't load this week's finds — try again in a moment.";
-    thisWeeksFindsGrid.appendChild(err);
-  } finally {
-    findsLoading = false;
-  }
-}
-
-findsBox.addEventListener('click', function (event) {
-  event.preventDefault();
-  const isOpen = thisWeeksFindsGrid.classList.toggle('is-open');
-  findsBox.classList.toggle('is-open', isOpen);
-  if (isOpen) {
-    loadFindsGrid();
-    thisWeeksFindsGrid.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }
-});
+// The "This week's finds" box is a plain link to finds.html now.
