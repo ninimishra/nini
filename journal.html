@@ -306,6 +306,75 @@
     margin-bottom: 10px;
   }
 
+  /* ---- "In this issue" line ---- */
+  .issue-line { position: relative; z-index: 5; text-align: center; margin: 4px 0 0; font: italic 17px 'Times New Roman', Times, serif; color: rgba(26,23,18,0.7); }
+  .issue-line span { font: 600 10.5px 'Inter', sans-serif; letter-spacing: 0.2em; text-transform: uppercase; color: #1a1712; margin-right: 10px; }
+  .issue-line a { color: #1a1712; text-decoration: none; border-bottom: 1px solid rgba(26,23,18,0.25); margin: 0 6px; transition: color 0.2s, border-color 0.2s; }
+  .issue-line a:hover { color: #da006c; border-color: #da006c; }
+
+  /* ---- newest story preview card ---- */
+  .peek-card {
+    position: fixed; right: 22px; bottom: 22px; z-index: 200;
+    width: 310px; display: flex; gap: 12px; align-items: center; padding: 10px 34px 10px 10px;
+    background: #fff; border-radius: 16px; box-shadow: 0 14px 40px rgba(26,23,18,0.18);
+    font-family: 'Inter', sans-serif; color: #1a1712; text-decoration: none;
+    transform: translateY(140%); opacity: 0;
+    transition: transform 0.6s cubic-bezier(0.22,1,0.36,1), opacity 0.4s;
+  }
+  .peek-card[hidden] { display: none; }
+  .peek-card.is-in { transform: none; opacity: 1; }
+  .peek-card:hover { box-shadow: 0 18px 48px rgba(26,23,18,0.24); }
+  .peek-cover { width: 76px; height: 76px; flex: none; object-fit: cover; border-radius: 10px; background: #f3f0ea; }
+  .peek-cover:not([src]) { display: none; }
+  .peek-text small { display: block; font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: #da006c; font-weight: 700; }
+  .peek-text strong { display: block; font: italic 500 19px 'Fraunces', serif; line-height: 1.15; margin: 3px 0 5px; }
+  .peek-text em { font-style: normal; font-size: 12px; font-weight: 600; }
+  .peek-close { position: absolute; top: 6px; right: 8px; width: 26px; height: 26px; border: 0; background: none; color: rgba(26,23,18,0.45); font-size: 18px; cursor: pointer; border-radius: 50%; }
+  .peek-close:hover { background: rgba(26,23,18,0.06); color: #1a1712; }
+  @media (max-width: 560px) {
+    .peek-card { left: 12px; right: 12px; bottom: 12px; width: auto; }
+    .issue-line { font-size: 15px; padding: 0 12px; }
+  }
+
+  /* ---- jump buttons under the title + spotlight ---- */
+  .jump-row { display: flex; justify-content: center; gap: 14px; margin: 6px 0 26px; position: relative; z-index: 5; }
+  .jump-btn {
+    position: relative; display: inline-flex; align-items: center; justify-content: center;
+    min-width: 120px; padding: 13px 26px; border-radius: 999px;
+    color: #1a1712; text-decoration: none;
+    font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase;
+    transition: transform 0.25s cubic-bezier(0.22,1,0.36,1);
+  }
+  .jump-btn:hover { transform: translateY(-2px); }
+  .jump-btn:focus-visible { outline: 2px solid #da006c; outline-offset: 3px; }
+  .jump-label { position: relative; z-index: 3; }
+  .spotlight {
+    position: fixed; inset: 0; z-index: 9000; pointer-events: auto;
+    background: rgba(26,23,18,0.32);
+    -webkit-backdrop-filter: blur(7px); backdrop-filter: blur(7px);
+    opacity: 0; transition: opacity 0.35s ease;
+  }
+  .spotlight.is-on { opacity: 1; }
+  .spot-ring {
+    position: fixed; z-index: 9001; pointer-events: none; border-radius: 18px;
+    box-shadow: 0 0 0 3px #da006c, 0 0 0 10px rgba(218,0,108,0.18);
+    opacity: 0; transition: opacity 0.35s ease;
+    animation: spot-pulse 1s ease-in-out infinite;
+  }
+  .spot-ring.is-on { opacity: 1; }
+  .spot-arrow {
+    position: fixed; z-index: 9002; pointer-events: none; color: #da006c;
+    font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+    display: flex; flex-direction: column; align-items: center; gap: 4px;
+    opacity: 0; transition: opacity 0.35s ease;
+    text-shadow: 0 1px 8px rgba(255,255,255,0.9);
+  }
+  .spot-arrow.is-on { opacity: 1; }
+  .spot-arrow svg { width: 46px; height: 58px; animation: spot-bob 0.8s ease-in-out infinite; filter: drop-shadow(0 2px 6px rgba(255,255,255,0.8)); }
+  @keyframes spot-pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+  @keyframes spot-bob { 0%,100% { transform: translateY(0); } 50% { transform: translateY(9px); } }
+  @media (prefers-reduced-motion: reduce) { .spot-ring, .spot-arrow svg { animation: none; } }
+
   /* ---- LATEST FROM THE JOURNAL ---- */
   html { overflow-x: clip; }
   .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
@@ -537,7 +606,12 @@
 </header>
 
 <main>
+  <p class="issue-line"><span>In this issue</span> <a href="#findsSection" id="issueFinds">This week's finds</a> · <a href="#latest" id="issueStories">Stories</a> · <a href="#journalCarousel" id="issueRail">The rail</a></p>
   <h1 class="journal-title" id="journalTitle">Journal</h1>
+  <nav class="jump-row" aria-label="Jump to">
+    <a class="jump-btn" id="jumpFinds" href="#findsSection"><span class="jump-label">Finds</span></a>
+    <a class="jump-btn" id="jumpArticles" href="#latest"><span class="jump-label">Articles</span></a>
+  </nav>
   <div class="page-cutout cutout-eyes" style="top:calc(clamp(380px, 52vw, 560px) + 250px); left:-3%; transform:rotate(-9deg);"></div>
   <div class="page-cutout cutout-lips" style="top:calc(clamp(380px, 52vw, 560px) + 250px); right:-3%; transform:rotate(8deg);"></div>
 
@@ -592,6 +666,17 @@
   </section>
   <div class="page-cutout cutout-lips" style="bottom:10px; left:-4px; transform:rotate(-10deg);"></div>
 </main>
+
+<!-- newest story, peeking in from the corner (filled from the "stories" database) -->
+<a class="peek-card" id="peekCard" hidden>
+  <img class="peek-cover" id="peekCover" alt="">
+  <span class="peek-text">
+    <small>New story</small>
+    <strong id="peekTitle"></strong>
+    <em>Read →</em>
+  </span>
+  <button type="button" class="peek-close" id="peekClose" aria-label="Close">×</button>
+</a>
 
 <div class="modal-overlay" id="findOverlay">
   <div class="modal-box">
@@ -673,6 +758,131 @@
   };
   mountGlass(document.getElementById('findsSection'), { ...panelGlass, tintOpacity: 0.1 });
   const latestGlass = mountGlass(document.getElementById('latestPanel'), { ...panelGlass, tintOpacity: 0.22, frost: 0.08 });
+
+  // ---- jump buttons: scroll to a section, then spotlight its button ----
+  document.querySelectorAll('.jump-btn').forEach(btn => mountGlass(btn, { ...panelGlass, roundness: 1, tintOpacity: 0.12 }));
+
+  let spotTimer = 0;
+  function clearSpot() {
+    clearTimeout(spotTimer);
+    document.querySelectorAll('.spotlight, .spot-ring, .spot-arrow').forEach(el => {
+      el.classList.remove('is-on');
+      setTimeout(() => el.remove(), 380);
+    });
+  }
+  function spotlight(target, label) {
+    clearSpot();
+    const r = target.getBoundingClientRect();
+    const pad = 10;
+    const x1 = Math.max(0, r.left - pad), y1 = Math.max(0, r.top - pad);
+    const x2 = Math.min(innerWidth, r.right + pad), y2 = Math.min(innerHeight, r.bottom + pad);
+    const W = innerWidth, H = innerHeight;
+    const veil = document.createElement('div');
+    veil.className = 'spotlight';
+    // blur everything except a window around the target
+    veil.style.clipPath = `polygon(evenodd, 0 0, ${W}px 0, ${W}px ${H}px, 0 ${H}px, 0 0, ${x1}px ${y1}px, ${x1}px ${y2}px, ${x2}px ${y2}px, ${x2}px ${y1}px, ${x1}px ${y1}px)`;
+    veil.addEventListener('click', clearSpot);
+    const ring = document.createElement('div');
+    ring.className = 'spot-ring';
+    Object.assign(ring.style, { left: `${x1}px`, top: `${y1}px`, width: `${x2 - x1}px`, height: `${y2 - y1}px` });
+    const arrow = document.createElement('div');
+    arrow.className = 'spot-arrow';
+    arrow.innerHTML = `<span>${label}</span><svg viewBox="0 0 46 58" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 4v44M8 34l15 16 15-16"/></svg>`;
+    document.body.append(veil, ring, arrow);
+    const ah = arrow.offsetHeight;
+    const above = y1 - ah - 8 > 0;
+    arrow.style.left = `${(x1 + x2) / 2 - arrow.offsetWidth / 2}px`;
+    if (above) arrow.style.top = `${y1 - ah - 8}px`;
+    else { arrow.style.top = `${y2 + 8}px`; arrow.querySelector('svg').style.transform = 'rotate(180deg)'; arrow.style.flexDirection = 'column-reverse'; }
+    requestAnimationFrame(() => [veil, ring, arrow].forEach(el => el.classList.add('is-on')));
+    spotTimer = setTimeout(clearSpot, 1900);
+  }
+  const afterScroll = () => new Promise(resolve => {
+    let last = -1, still = 0;
+    const tick = () => {
+      if (Math.abs(scrollY - last) < 1) still++; else still = 0;
+      last = scrollY;
+      if (still > 6) resolve(); else requestAnimationFrame(tick);
+    };
+    setTimeout(tick, 120);
+  });
+  const waitFor = (test, ms) => new Promise(resolve => {
+    const start = performance.now();
+    const loop = () => (test() || performance.now() - start > ms) ? resolve() : requestAnimationFrame(loop);
+    loop();
+  });
+  addEventListener('scroll', () => { if (document.querySelector('.spotlight.is-on')) clearSpot(); }, { passive: true });
+
+  document.getElementById('jumpFinds').addEventListener('click', async e => {
+    e.preventDefault();
+    const box = document.getElementById('findsBox');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    await afterScroll();
+    spotlight(box.querySelector('.finds-box-arrow') || box, 'press here');
+  });
+  document.getElementById('jumpArticles').addEventListener('click', async e => {
+    e.preventDefault();
+    const section = document.getElementById('latest');
+    section.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    await afterScroll();
+    // the button only appears once the words finish typing
+    await waitFor(() => section.classList.contains('is-ready'), 15000);
+    await afterScroll();
+    spotlight(section.querySelector('.latest-cta'), 'click me');
+  });
+
+  // ---- "In this issue" links reuse the jump buttons (scroll + spotlight) ----
+  document.getElementById('issueFinds').addEventListener('click', e => { e.preventDefault(); document.getElementById('jumpFinds').click(); });
+  document.getElementById('issueStories').addEventListener('click', e => { e.preventDefault(); document.getElementById('jumpArticles').click(); });
+  document.getElementById('issueRail').addEventListener('click', e => {
+    e.preventDefault();
+    document.getElementById('journalCarousel').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  // ---- newest story card: slides in once you start scrolling ----
+  (async () => {
+    const card = document.getElementById('peekCard');
+    try {
+      const { initializeApp } = await import('https://www.gstatic.com/firebasejs/12.17.1/firebase-app.js');
+      const { getFirestore, collection, getDocs } = await import('https://www.gstatic.com/firebasejs/12.17.1/firebase-firestore.js');
+      const app = initializeApp({
+        apiKey: "AIzaSyDk2Fg3iuYJ-j4a07n2jS1UeUy1FjfaVgk", authDomain: "nini-c040c.firebaseapp.com", projectId: "nini-c040c",
+        storageBucket: "nini-c040c.firebasestorage.app", messagingSenderId: "496460943549", appId: "1:496460943549:web:67d169ef2395e6b3f0a7d4"
+      }, 'peek');
+      const snap = await getDocs(collection(getFirestore(app), 'stories'));
+      let newest = null;
+      snap.forEach(d => {
+        const data = d.data();
+        const t = data.createdAt?.toMillis?.() || 0;
+        if (!newest || t > newest.t) newest = { id: d.id, t, ...data };
+      });
+      if (!newest) return;
+      let closed = null;
+      try { closed = localStorage.getItem('cultr-peek-closed'); } catch (e) { /* storage off */ }
+      if (closed === newest.id) return;
+      card.href = `story.html?id=${encodeURIComponent(newest.id)}`;
+      document.getElementById('peekTitle').textContent = newest.title || 'Untitled';
+      if (newest.cover) document.getElementById('peekCover').src = newest.cover;
+      card.hidden = false;
+      const show = () => {
+        if (scrollY > 380) {
+          requestAnimationFrame(() => card.classList.add('is-in'));
+          removeEventListener('scroll', show);
+        }
+      };
+      addEventListener('scroll', show, { passive: true });
+      show();
+      document.getElementById('peekClose').addEventListener('click', e => {
+        e.preventDefault();
+        e.stopPropagation();
+        card.classList.remove('is-in');
+        setTimeout(() => { card.hidden = true; }, 600);
+        try { localStorage.setItem('cultr-peek-closed', newest.id); } catch (err) { /* storage off */ }
+      });
+    } catch (e) {
+      console.error('story card', e);
+    }
+  })();
 
   // ---- LATEST FROM THE JOURNAL ----
   const latest = document.getElementById('latest');
